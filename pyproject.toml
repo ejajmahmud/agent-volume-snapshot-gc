@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-volume-snapshot-gc"
+version = "0.1.0"
+description = "Reference-counted Copy-on-Write volume snapshot DAG garbage collector and retention pruner for persistent coding-agent workspaces"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+agent-volume-snapshot-gc = "agent_volume_snapshot_gc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_volume_snapshot_gc*"]
